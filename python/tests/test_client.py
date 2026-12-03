@@ -757,3 +757,31 @@ def test_tags_list_and_webhook_samples_hit_their_paths():
 
     assert seen[0] == ("/api/tags", {})
     assert seen[1] == ("/api/webhooks/samples", {"event": "message.received", "limit": "1"})
+
+
+def test_every_request_names_this_client_and_its_version():
+    import whatsarab
+
+    seen = {}
+
+    def handler(request):
+        seen["ua"] = request.headers.get("user-agent")
+        return envelope([])
+
+    make_client(handler).numbers.list()
+    assert seen["ua"] == f"whatsarab-sdk-py/{whatsarab.__version__}"
+
+
+def test_a_caller_supplied_client_still_names_itself():
+    seen = {}
+
+    def handler(request):
+        seen["ua"] = request.headers.get("user-agent")
+        return envelope([])
+
+    own = httpx.Client(base_url=DEFAULT_BASE_URL, transport=httpx.MockTransport(handler), headers={"User-Agent": "my-app/1"})
+    WhatsArab("whap_test_secret", client=own).numbers.list()
+    assert seen["ua"].startswith("whatsarab-sdk-py/")
+    # The caller's own requests on that client keep the caller's agent.
+    own.get("/elsewhere")
+    assert seen["ua"] == "my-app/1"

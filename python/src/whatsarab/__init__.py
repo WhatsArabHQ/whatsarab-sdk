@@ -37,4 +37,4 @@ __all__ = [
     "__version__",
 ]
 
-__version__ = "0.7.2"
+from ._version import __version__

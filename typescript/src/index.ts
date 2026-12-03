@@ -28,6 +28,11 @@
 /** Default host. Override for staging or a self-hosted deployment. */
 export const DEFAULT_BASE_URL = 'https://whatsarab.com';
 
+/** This package's version — kept equal to package.json by a test. It is sent
+ *  as `User-Agent: whatsarab-sdk-ts/<version>` so the platform can count
+ *  which client a workspace uses (no request content is recorded). */
+export const SDK_VERSION = '0.7.2';
+
 export interface WhatsArabOptions {
   /** Your API key (`whap_<prefix>_<secret>`), from /app/integrations. */
   apiKey: string;
@@ -644,7 +649,7 @@ export class WhatsArab {
     path: string,
     init?: { json?: unknown; body?: BodyInit; accept?: 'json' | 'binary' | 'envelope' },
   ): Promise<T> {
-    const headers: Record<string, string> = { 'X-API-Key': this.apiKey };
+    const headers: Record<string, string> = { 'X-API-Key': this.apiKey, 'User-Agent': `whatsarab-sdk-ts/${SDK_VERSION}` };
     if (init?.json !== undefined) headers['Content-Type'] = 'application/json';
 
     // A hung socket is indistinguishable from a slow send, and a caller with no

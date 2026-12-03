@@ -4,7 +4,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const { createHmac } = require('node:crypto');
 
-const { WhatsArab, WhatsArabError, verifyWebhookSignature, DEFAULT_BASE_URL } = require('../dist/index.js');
+const { WhatsArab, WhatsArabError, verifyWebhookSignature, DEFAULT_BASE_URL, SDK_VERSION } = require('../dist/index.js');
 
 /**
  * The SDK is a thin shell over fetch, so the things worth pinning are the ones
@@ -44,6 +44,14 @@ test('attaches the key and builds the URL off the default host', async () => {
   assert.equal(calls[0].init.headers['X-API-Key'], 'whap_test_secret');
   assert.equal(calls[0].init.headers['Content-Type'], 'application/json');
   assert.deepEqual(JSON.parse(calls[0].init.body), { to: '201234567890', text: 'مرحبا' });
+});
+
+test('every request names this client and its version (User-Agent), and the version is the package version', async () => {
+  const { impl, calls } = stubFetch(() => jsonResponse({ success: true, data: [] }));
+  const wa = new WhatsArab({ apiKey: 'whap_test_secret', fetch: impl });
+  await wa.numbers.list();
+  assert.equal(calls[0].init.headers['User-Agent'], `whatsarab-sdk-ts/${SDK_VERSION}`);
+  assert.equal(SDK_VERSION, require('../package.json').version);
 });
 
 test('a send addressed by user id carries recipient and no to', async () => {

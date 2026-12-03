@@ -11,7 +11,10 @@ from urllib.parse import quote
 
 import httpx
 
+from ._version import __version__ as _VERSION
+
 DEFAULT_BASE_URL = "https://whatsarab.com"
+USER_AGENT = f"whatsarab-sdk-py/{_VERSION}"
 DEFAULT_TIMEOUT = 30.0
 
 MediaKind = str  # "image" | "video" | "audio" | "document" | "sticker"
@@ -82,6 +85,7 @@ class WhatsArab:
         # the header is never silently missing.
         self._client.headers["X-API-Key"] = api_key
 
+
         self.numbers = _Numbers(self)
         self.messages = _Messages(self)
         self.media = _Media(self)
@@ -120,7 +124,11 @@ class WhatsArab:
         envelope_wanted: bool = False,
     ) -> Any:
         try:
-            response = self._client.request(method, path, json=json, files=files, params=params)
+            # Names this SDK on its own requests only — a caller-supplied
+            # client keeps its User-Agent for everything else it sends.
+            response = self._client.request(
+                method, path, json=json, files=files, params=params, headers={"User-Agent": USER_AGENT}
+            )
         except httpx.TimeoutException as exc:
             raise WhatsArabError(
                 str(exc) or f"Timed out talking to {self.base_url}",
