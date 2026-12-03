@@ -1,6 +1,6 @@
 {
   "name": "@whatsarab/sdk",
-  "version": "0.7.2",
+  "version": "0.8.0",
   "description": "Official TypeScript client for the WhatsArab API — send WhatsApp messages from any of your numbers, upload media, manage templates, send and verify OTPs, read events, and verify signed webhooks.",
   "license": "MIT",
   "author": "WhatsArab",
@@ -19,8 +19,10 @@
     "meta-cloud-api",
     "messaging",
     "otp",
-    "mena",
-    "arabic"
+    "arabic",
+    "whatsapp-cloud-api",
+    "webhooks",
+    "templates"
   ],
   "type": "commonjs",
   "main": "dist/index.js",

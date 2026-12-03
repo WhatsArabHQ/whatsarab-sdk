@@ -2,6 +2,10 @@
 
 Official Python client for the [WhatsArab](https://whatsarab.com) API — send WhatsApp messages on the official Meta Cloud API, upload media, manage templates, send and verify one-time codes, and verify signed webhooks.
 
+WhatsArab is WhatsApp for your business, in English and Arabic. Sending from your own code usually means working with Meta's Cloud API directly: access tokens, phone number IDs, template formats, media uploads and webhook signatures. This client replaces all of that with one API key and typed calls.
+
+<img src="https://whatsarab.com/sdk/code-to-message.svg" width="720" alt="Illustration: code sends an approved template with the WhatsArab SDK, and the customer receives the message">
+
 ```bash
 pip install whatsarab
 ```
@@ -287,6 +291,8 @@ with WhatsArab(api_key="…") as wa:
 ```
 
 ## Changelog
+
+**0.8.0** — The client names itself on its own requests (`User-Agent: whatsarab-sdk-py/0.8.0`), so WhatsArab can count which client a workspace uses. Nothing about your requests is recorded. A client you pass in with `client=` keeps its own User-Agent for everything else it sends. This README opens with what the SDK does and an illustration; keywords now include `whatsapp-cloud-api`, `webhooks` and `templates`. No API change.
 
 **0.7.2** — Documentation only, no code change. `messages.send()` and this README state the quota rule from January 1, 2027: `text`, `interactive` and `media` count toward your monthly business messages like every automated message (until December 31, 2026 they don't). Meta's charge reads in the right order: the market's utility rate after the first 1,000 service messages per business phone number per month.
 

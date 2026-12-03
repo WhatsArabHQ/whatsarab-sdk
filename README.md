@@ -2,7 +2,18 @@
 
 Official TypeScript and Python clients for the [WhatsArab](https://whatsarab.com) API.
 
-WhatsArab is an Arabic-first WhatsApp Business platform for teams across the Middle East and North Africa, built on Meta's official WhatsApp Business Cloud API. With these clients you can send WhatsApp messages from any of your numbers, upload and download media, manage message templates, send and verify one-time codes, manage contacts and tags, and verify signed webhooks.
+WhatsArab is WhatsApp for your business, in English and Arabic, on Meta's official WhatsApp Business Platform.
+
+<p align="center"><img src="https://whatsarab.com/sdk/code-to-message.svg" width="760" alt="Illustration: TypeScript code sends an approved template with the WhatsArab SDK, and the customer receives the message"></p>
+
+Sending WhatsApp messages from your own code usually means working with Meta's Cloud API directly: access tokens, phone number IDs, template formats, media uploads and webhook signatures. These clients replace all of that with one API key and typed calls.
+
+- Send text, media, buttons and approved templates from any of your connected numbers
+- Manage templates: list, create, edit, see which numbers can send each one, and copy it to another number
+- One-time codes over WhatsApp: send and verify in two calls
+- Contacts and tags: create or update by phone, read, tag and untag, with the same rules as your team inbox
+- Webhooks: subscribe, preview real sample events, and verify every delivery's signature
+- One error type carrying the platform's error codes; full TypeScript types, Python 3.9+
 
 | Language | Package | Install | Guide |
 |---|---|---|---|
@@ -47,6 +58,7 @@ Create an API key in your WhatsArab workspace under **Integrations → API keys*
 - [Error codes](https://whatsarab.com/docs/errors)
 - [OpenAPI document](https://whatsarab.com/public/openapi.json)
 - [Integrations](https://whatsarab.com/integrations), including the verified [n8n node](https://github.com/WhatsArabHQ/n8n-nodes-whatsarab)
+- [What WhatsArab is, in two minutes](https://youtu.be/d8lSLOXEA6A) (video)
 
 ## Repository layout
 

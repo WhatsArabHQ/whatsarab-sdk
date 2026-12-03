@@ -2,4 +2,4 @@
 (User-Agent: whatsarab-sdk-py/<version>) without a circular import.
 tests/test_version.py keeps it equal to pyproject.toml."""
 
-__version__ = "0.7.2"
+__version__ = "0.8.0"

@@ -31,7 +31,7 @@ export const DEFAULT_BASE_URL = 'https://whatsarab.com';
 /** This package's version — kept equal to package.json by a test. It is sent
  *  as `User-Agent: whatsarab-sdk-ts/<version>` so the platform can count
  *  which client a workspace uses (no request content is recorded). */
-export const SDK_VERSION = '0.7.2';
+export const SDK_VERSION = '0.8.0';
 
 export interface WhatsArabOptions {
   /** Your API key (`whap_<prefix>_<secret>`), from /app/integrations. */

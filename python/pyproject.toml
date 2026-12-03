@@ -4,13 +4,13 @@ build-backend = "hatchling.build"
 
 [project]
 name = "whatsarab"
-version = "0.7.2"
+version = "0.8.0"
 description = "Official Python client for the WhatsArab API — WhatsApp messages from any of your numbers, media, templates, OTP, events, and signed webhooks on the official Meta Cloud API."
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.9"
 authors = [{ name = "WhatsArab" }]
-keywords = ["whatsapp", "whatsapp-business-api", "meta-cloud-api", "messaging", "otp", "mena", "arabic"]
+keywords = ["whatsapp", "whatsapp-business-api", "meta-cloud-api", "whatsapp-cloud-api", "messaging", "otp", "webhooks", "templates", "arabic"]
 classifiers = [
   "Development Status :: 4 - Beta",
   "Intended Audience :: Developers",
